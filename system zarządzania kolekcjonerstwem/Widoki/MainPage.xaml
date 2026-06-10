@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="System_zarządzania_kolekcjonerstwem.Views.MainPage"
+             Title="System zarządzania kolekcjonerstwem">
+    <VerticalStackLayout>
+
+        <Label
+            Text="Lista kolekcji:"
+            FontSize="22"
+            />
+        <Button
+            Text="Dodaj kolekcje"
+            Clicked="DodajKolekcje_Clicked"
+            />
+        <CollectionView
+            x:Name="ListaKolekcji"
+            SelectionMode="Single"
+            SelectionChanged="ListaKolekcji_SelectionChanged">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" BorderColor="Gray">
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                Text="{Binding Nazwa}"
+                                FontSize="18"
+                                VerticalOptions="Center" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Usuń"
+                                Clicked="UsunKolekcje_Clicked" />
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
